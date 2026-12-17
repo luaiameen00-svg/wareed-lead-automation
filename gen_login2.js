@@ -1,0 +1,10 @@
+const { chromium } = require('playwright');
+(async()=>{const b=await chromium.launch();const ctx=await b.newContext({viewport:{width:1440,height:900}});const p=await ctx.newPage();
+const blocked=new Set();p.on('requestfailed',r=>blocked.add(new URL(r.url()).host+' '+r.failure().errorText));
+await p.goto('https://apps.mypurecloud.de/',{waitUntil:'networkidle',timeout:60000}).catch(e=>console.log('ERR',e.message));
+await p.fill('#email',process.env.U);await p.fill('#password',process.env.P);await p.click('button:has-text("Log In")');
+await p.waitForTimeout(15000);await p.waitForLoadState('networkidle').catch(()=>{});
+console.log('url',p.url());await p.screenshot({path:'gen2.png'});
+console.log((await p.innerText('body').catch(()=>'')).slice(0,1200));
+await ctx.storageState({path:'gen_state.json'});
+console.log('failed',[...blocked].join('\n'));await b.close();})();

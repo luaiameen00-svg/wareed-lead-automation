@@ -1,0 +1,32 @@
+# ---- أسرار وجلسات: لا تُرفع أبداً / secrets & sessions: never commit ----
+# جلسات تسجيل الدخول (توكنات/كوكيز = بمثابة كلمات مرور)
+gen_state.json
+state.json
+state.*.json
+*state*.json
+closer_state.json
+fu_state.json
+A_state.json
+
+# ---- لوقات (تحتوي بيانات مرضى/أرقام = PII) / logs with patient PII ----
+*.log
+
+# ---- لقطات شاشة (قد تُظهر بيانات حساب/عملاء) / screenshots ----
+*.png
+*.jpg
+*.jpeg
+
+# ---- مخرجات/بيانات مؤقتة / data dumps ----
+*.json
+!package.json
+!package-lock.json
+
+# ---- node ----
+node_modules/
+.env
+.env.*
+
+# ---- متفرقات ----
+*.bak
+*.bak.js
+.DS_Store

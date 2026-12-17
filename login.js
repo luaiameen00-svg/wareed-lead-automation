@@ -1,0 +1,21 @@
+const { chromium } = require('playwright');
+(async () => {
+  const b = await chromium.launch();
+  const ctx = await b.newContext({ viewport: { width: 1440, height: 900 } });
+  const p = await ctx.newPage();
+  const apis = new Set();
+  p.on('request', r => { if (['xhr','fetch'].includes(r.resourceType())) apis.add(r.method()+' '+r.url().split('?')[0]); });
+  await p.goto('https://crm.wareed.com.sa/login', { waitUntil: 'networkidle' });
+  await p.fill('input[type=email], input[name=email]', process.env.U);
+  await p.fill('input[type=password]', process.env.P);
+  await p.click('button:has-text("دخول")');
+  await p.waitForLoadState('networkidle'); await p.waitForTimeout(2500);
+  console.log('url', p.url());
+  await ctx.storageState({ path: 'state.json' });
+  await p.screenshot({ path: 'home.png' });
+  const links = await p.$$eval('a[href]', as => as.map(a => (a.innerText.trim().replace(/\s+/g,' ')) + ' -> ' + a.getAttribute('href')));
+  console.log([...new Set(links)].join('\n'));
+  console.log('---BODY---\n' + (await p.innerText('body')).slice(0, 3000));
+  console.log('---API---\n' + [...apis].join('\n'));
+  await b.close();
+})();
