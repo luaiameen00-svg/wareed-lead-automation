@@ -6,6 +6,12 @@
 
 > كل النِّسب أدناه = **معدّل التحوّل إلى حجز (booked)** ضمن تلك الفئة.
 
+> ⭐ **تعريف مهم — "ليدات ميتا":**
+> عندما يُطلب **"اسحب ليدات ميتا"** فالمقصود **التعريف الكامل بالفلاتر** في §3:
+> `source=Meta` + بدون صفحة + جوال سعودي صالح + استبعاد iron/vitamin +
+> استبعاد حملات National-Day/Flash-Deal + **فقط الحملات المعتمدة (حجز ≥20%، §3.1)** +
+> الأحدث أولاً. ليست "أي ليد مصدره Meta".
+
 ---
 
 ## 1) تعريف HQ (ليد عالي الجودة / صفحة هبوط)
@@ -58,11 +64,47 @@
 ```
 اسحب الليد إذا:
   source == "Meta"
-  AND url فارغ            // non-HQ
-  AND phone صالح          // انظر §5
+  AND url فارغ                       // non-HQ
+  AND phone صالح                     // انظر §5
   AND service_type لا يحتوي "iron infusion" ولا "vitamin d injection"   // §6
+  AND campaign_name ليست National-Day / Flash-Deal                      // §4
+  AND campaign_name ضمن الحملات المعتمدة ≥20%                            // §3.1
 رتّب المرشّحين بالأحدث (created_at تنازلياً) واسحب العدد المطلوب.
 ```
+
+### 3.1) فلتر الحملات (≥20% حجز) — إلزامي ضمن "ليدات ميتا"
+
+القاعدة المرجعية: **اسحب فقط من حملة معدّلها التاريخي ≥20% حجز.** هذا الفلتر يسقط
+~**ثلث** البركة لكنه يرفع الجودة المتوقّعة من ~22% إلى ~29% حجز.
+
+**✅ حملات معتمدة (≥20%):**
+| الحملة | حجز |
+|--------|-----|
+| `meta-leads-all-blackfriday-nov-v2` | 37% |
+| `meta-leads-all-NewBranch-v1` | 34–37% |
+| `meta-leads-all-Countdown-yearend-branch` | 33% |
+| `meta-leads-Branch Support-1` / `-2` | 30% / 27% |
+| `meta-leads-all-supp-branch-99sar` | 29–30% |
+| `meta-lead-all-winter-3` (الاسم النظيف) | 24% |
+| `meta-leads-central-winter` (باسم متباعد) | 21% |
+| `meta-lead-all-winter-nov` | 20% |
+
+**❌ حملات مستبعَدة (<20%):**
+| الحملة | حجز |
+|--------|-----|
+| `meta-leads-all-NewBranch-v2` | **0%** |
+| `meta-lead-southern-winter` | 0% |
+| `meta-leads-jazan-maram-over` | 0% |
+| `meta-leads-all-yearend-dec` | 9% |
+| `meta-lead-all-winter` (بدون لاحقة) | 11% |
+| `meta-leads-all-yearend-branch-enhance` | 17% |
+| `meta-Leads-all-winter` / `meta-leads-Eastern-winter` | 18% |
+| النسخ بالأسماء المتباعدة `... winter – 3` | 2–3% |
+
+> ⚠️ **ملاحظتان:** (1) رقم الإصدار يفرق جداً — `NewBranch-v1`=34% بينما `v2`=0%؛ والاسم
+> النظيف `winter-3`=24% بينما المتباعد `winter – 3`=2%. طابِق الاسم بدقة.
+> (2) القاعدة (≥20%) هي المصدر؛ القائمتان لقطة بتاريخ 17-18 ديسمبر وتتغيّران مع الحملات
+> الجديدة — أعد حساب النسبة من `/api/leads/mine` دورياً.
 
 ---
 
